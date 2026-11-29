@@ -142,7 +142,6 @@ DATA PIPELINE & LINEAGE WORKFLOW
       DataCleaningFeatureEngeering/.../model_input_preparation_for_modeling.ipynb
   - Intermediate Deliverables:
       DataCleaningFeatureEngeering/.../cleaned_2019.csv & cleaned_2025.csv
-      DataCleaningFeatureEngeering/.../model_input_2019.csv & model_input_2025.csv
 
 +------------------------------------------------------------------------------+
 | 3. MACHINE LEARNING MODELING & PREDICTIONS                                   |
@@ -161,8 +160,8 @@ DATA PIPELINE & LINEAGE WORKFLOW
       Artifact: rf_model.pkl
       Output: cleaned_2025_w_rf_predictions.csv
   - K-Means Clustering (kmeans_modeling/):
-      Input: DataCleaningFeatureEngeering/.../model_input_2019.csv & 
-        and DataCleaningFeatureEngeering/.../model_input_2025.csv
+      Input: DataCleaningFeatureEngeering/.../cleaned_2019.csv and
+        DataCleaningFeatureEngeering/.../cleaned_2025.csv
       Script: kmeans_food_desert_risk_train.ipynb & kmeans_food_desert_risk_test.ipynb
       Artifact: cluster_model.pkl
       Output: model_output_2025.csv
