@@ -125,6 +125,12 @@ DATA PIPELINE & LINEAGE WORKFLOW
       SRAM General Tract Characteristics Data.csv
       SRAM Straight Line Distance Data.csv
 
+  - GeoData: Individual state TopoJSON files can be downloaded from Census.gov.
+    2010 census (for 2019 USDA data): 
+      https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2010&layergroup=Census+Tracts 
+    2020 census (for 2025 USDA data): 
+      https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2020&layergroup=Census+Tracts      
+
 +------------------------------------------------------------------------------+
 | 2. CLEANING & FEATURE ENGINEERING (scripts/ & DataCleaningFeatureEngeering/) |
 +------------------------------------------------------------------------------+
@@ -149,10 +155,14 @@ DATA PIPELINE & LINEAGE WORKFLOW
       Predictions Script Input: DataCleaningFeatureEngeering/.../cleaned_2025.csv
       Output: cleaned_2025_w_predictions.csv
   - Random Forest (random_forest_model/):
+      Input: DataCleaningFeatureEngeering/.../cleaned_2019.csv and
+        DataCleaningFeatureEngeering/.../cleaned_2025.csv
       Script: RF_risk_prediction_modeling.ipynb & RF_modeling_2025data.ipynb
       Artifact: rf_model.pkl
       Output: cleaned_2025_w_rf_predictions.csv
   - K-Means Clustering (kmeans_modeling/):
+      Input: DataCleaningFeatureEngeering/.../model_input_2019.csv & 
+        and DataCleaningFeatureEngeering/.../model_input_2025.csv
       Script: kmeans_food_desert_risk_train.ipynb & kmeans_food_desert_risk_test.ipynb
       Artifact: cluster_model.pkl
       Output: model_output_2025.csv
@@ -174,9 +184,6 @@ DATA PIPELINE & LINEAGE WORKFLOW
 +------------------------------------------------------------------------------+
 | 5. GEOSPATIAL TOPOLOGY PREPARATION (data/geography/)                         |
 +------------------------------------------------------------------------------+
-  - Source: Individual state TopoJSON files can be downloaded from Census.gov.
-    2010 census: https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2010&layergroup=Census+Tracts 
-    2020 census: https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2020&layergroup=Census+Tracts
   - Processing: Documented in data/geography/Tract Geo data processing.md
   - Final Web Topologies:
       data/tracts_2010_topoJSON.json (2010 census boundaries for 2019 data)
